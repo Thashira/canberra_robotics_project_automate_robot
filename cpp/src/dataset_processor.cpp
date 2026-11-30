@@ -31,7 +31,15 @@ namespace robotics{
             const auto n_images = images.shape(0);
 
             return (n_states==n_images and n_states==n_actions+1);
-         };   
+         }; 
+//newfunction defined  
+         bool validate_action_state_alignment(const pybind11::array& states,const pybind11::array& actions){
+            if (states.ndim()!=2 or actions.ndim()!=2){
+                return false;
+            }
+
+            return (states.shape(0)==actions.shape(0)+1 and actions.shape(0)>0);
+         }
 //newfunction defined
          pybind11::array_t<double> aggregate_states(const pybind11::list& chunks){
             namespace py = pybind11;
@@ -59,7 +67,7 @@ namespace robotics{
             }
             return results;
          };
- //newfunction defined
+ //newfunction defined for image get
          pybind11::array_t<std::uint8_t> aggregate_images(const pybind11::list& chunks){
             namespace py = pybind11;
 
@@ -104,7 +112,38 @@ namespace robotics{
              
             return results;
 
+ //newfunction defined for camera observation
+         }
+         bool validate_camera_obs(const pybind11::array& states,const pybind11::array& images,const pybind11::array_t<std::int64_t>& camera_steps){
+           if (states.ndim()!=2 or images.ndim()!=4 or camera_steps.ndim()!=1){
+            return false;
+           }
+           const auto n_states=states.shape(0);
+           const auto n_images=images.shape(0);
 
+           if (n_states ==0 or n_images==0 or n_images!=camera_steps.shape(0) or images.shape(3) != 3 or images.shape(1) <= 0 or images.shape(2) <= 0){
+                return false;
+           }
+
+           auto steps=camera_steps.unchecked<1>();
+           
+
+        for (pybind11::ssize_t i = 0;
+            i < steps.shape(0);
+            ++i)
+        {
+            if (steps(i) < 0 or steps(i) >= n_states)
+            {
+                return false;
+            }
+
+            if (i > 0 && steps(i) <= steps(i-1))
+            {
+                return false;
+            }
+        }
+
+        return true;
          }
 //newfunction defined
          pybind11::array_t<double> extract_actions(const pybind11::list& chunks)

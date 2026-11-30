@@ -5,20 +5,23 @@ import robosuite as suite
 from robosuite.controllers import load_composite_controller_config
 
 
-def build_environment():
-    # Same task, robot, controller, control frequency, and reward settings
-    # as the original collector. No rendering is needed to inspect poses.
-    config = load_composite_controller_config(controller=None, robot="Panda")
+def build_environment(has_renderer=True):
+
+    config = load_composite_controller_config(
+        controller=None,
+        robot="Panda"
+    )
+
     return suite.make(
-        env_name="PickPlace",
+        env_name="PickPlaceBread",
         robots=["Panda"],
         controller_configs=config,
-        has_renderer=True,
+        has_renderer=has_renderer,
         has_offscreen_renderer=False,
         use_camera_obs=False,
         ignore_done=True,
         reward_shaping=True,
-        control_freq=20,
+        control_freq=20
     )
 
 

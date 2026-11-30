@@ -17,6 +17,18 @@ PYBIND11_MODULE(robotics_cpp,m){
         "Validate dataset array alignment"
     );
     m.def(
+        "validate_action_state_alignment",
+        &robotics::validate_action_state_alignment,
+        "actions and states are validates"
+    );
+    m.def(
+            "validate_camera_obs",
+            &robotics::validate_camera_obs,
+            pybind11::arg("states"),
+            pybind11::arg("images"),
+            pybind11::arg("camera_steps").noconvert()
+    );
+    m.def(
         "aggregate_states",
         &robotics::aggregate_states,
         "Aggregate state chunks into a single array"

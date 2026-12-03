@@ -1,20 +1,32 @@
-# Allow source and project documentation.
+# Ignore everything by default
 *
+
+# Allow directory traversal
 !*/
+
+# Source code
 !*.py
 !*.cpp
 !*.hpp
 !*.c
 !*.h
+!*.sh
+
+# Build and project configuration
 !CMakeLists.txt
+!requirements*.txt
+!pyproject.toml
 !.gitignore
-!README.md
-!CLEANUP.md
-!.vscode/settings.json
-!.vscode/c_cpp_properties.json
 !.gitattributes
 
-# Python
+# Documentation
+!*.md
+
+# VS Code configuration
+!.vscode/settings.json
+!.vscode/c_cpp_properties.json
+
+# Python generated files
 __pycache__/
 *.py[cod]
 .pytest_cache/
@@ -27,9 +39,21 @@ venv/
 /datasets/
 /models/
 /outputs/
+/experiments/
 /benchmarks/results/
 
-# IDE
+# Model checkpoints and data files
+*.pt
+*.pth
+*.ckpt
+*.npy
+*.npz
+*.h5
+*.hdf5
+*.onnx
+*.log
+
+# IDE and system files
 .vscode/browse.vc.db*
 .idea/
 .DS_Store
@@ -39,3 +63,9 @@ venv/
 *.so
 *.o
 *.a
+
+# Credentials
+.env
+.env.*
+*.pem
+*.key
